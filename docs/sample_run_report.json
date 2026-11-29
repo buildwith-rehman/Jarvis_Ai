@@ -1,0 +1,1031 @@
+{
+  "run_id": "run-e85193edc233",
+  "repo_path": "<DEMO_REPO>",
+  "started_at": "2026-11-29T07:10:36.886798Z",
+  "finished_at": "2026-11-29T07:12:04.297298Z",
+  "final_state": "COMPLETED",
+  "repository": {
+    "root": "<DEMO_REPO>",
+    "files": [
+      "README.md",
+      "config.py",
+      "core/__init__.py",
+      "core/app_main.py",
+      "core/plugin_registry.py",
+      "lib/__init__.py",
+      "lib/utils.py",
+      "pkg/__init__.py",
+      "pkg/a.py",
+      "pkg/b.py",
+      "pkg/c.py",
+      "runner.py",
+      "tests/test_app_main.py",
+      "tests/test_pkg.py",
+      "tests/test_utils.py"
+    ],
+    "test_files": [
+      "tests/test_app_main.py",
+      "tests/test_pkg.py",
+      "tests/test_utils.py"
+    ],
+    "manifests": [],
+    "import_graph": {
+      "config.py": [],
+      "core/__init__.py": [],
+      "core/app_main.py": [
+        "core",
+        "sys"
+      ],
+      "core/plugin_registry.py": [],
+      "lib/__init__.py": [],
+      "lib/utils.py": [
+        "os"
+      ],
+      "pkg/__init__.py": [],
+      "pkg/a.py": [
+        "sys"
+      ],
+      "pkg/b.py": [
+        "sys"
+      ],
+      "pkg/c.py": [
+        "sys"
+      ],
+      "runner.py": [
+        "subprocess"
+      ],
+      "tests/test_app_main.py": [
+        "core"
+      ],
+      "tests/test_pkg.py": [
+        "pkg"
+      ],
+      "tests/test_utils.py": [
+        "lib"
+      ]
+    },
+    "skipped": [],
+    "warnings": []
+  },
+  "confirmed_findings": [
+    {
+      "id": "ruff-4f1fcedaa1",
+      "tool": "ruff",
+      "rule_id": "F821",
+      "file": "config.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 12,
+      "severity": "LOW",
+      "message": "Undefined name `DEMO_SECRET`",
+      "evidence": "{\"code\": \"F821\", \"end_location\": {\"column\": 23, \"row\": 1}, \"filename\": \"config.py\", \"location\": {\"column\": 12, \"row\": 1}, \"message\": \"Undefined name `DEMO_SECRET`\", \"url\": \"https://docs.astral.sh/ruff/rules/undefined-name\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-b9ad20decd",
+      "tool": "bandit",
+      "rule_id": "B105",
+      "file": "config.py",
+      "line": 2,
+      "end_line": null,
+      "column": 15,
+      "severity": "LOW",
+      "message": "Possible hardcoded password: [redacted]",
+      "evidence": "{\"col_offset\": 14, \"filename\": \"config.py\", \"issue_confidence\": \"MEDIUM\", \"issue_severity\": \"LOW\", \"issue_text\": \"Possible hardcoded password: [redacted]\", \"line_number\": 2, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b105_hardcoded_password_string.html\", \"test_id\": \"B105\", \"test_name\": \"hardcoded_password_string\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "MEDIUM",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-e6a298aa26",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "core/app_main.py",
+      "line": 1,
+      "end_line": 2,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 28, \"row\": 2}, \"filename\": \"core/app_main.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-b9927b14ec",
+      "tool": "ruff",
+      "rule_id": "F401",
+      "file": "core/app_main.py",
+      "line": 2,
+      "end_line": 2,
+      "column": 8,
+      "severity": "LOW",
+      "message": "`core.plugin_registry` imported but unused",
+      "evidence": "{\"code\": \"F401\", \"end_location\": {\"column\": 28, \"row\": 2}, \"filename\": \"core/app_main.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 8, \"row\": 2}, \"message\": \"`core.plugin_registry` imported but unused\", \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-1699188652",
+      "tool": "ruff",
+      "rule_id": "F401",
+      "file": "lib/utils.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 8,
+      "severity": "LOW",
+      "message": "`os` imported but unused",
+      "evidence": "{\"code\": \"F401\", \"end_location\": {\"column\": 10, \"row\": 1}, \"filename\": \"lib/utils.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 8, \"row\": 1}, \"message\": \"`os` imported but unused\", \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-c5ffa16cde",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "lib/utils.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 10, \"row\": 1}, \"filename\": \"lib/utils.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-b2221efab1",
+      "tool": "ruff",
+      "rule_id": "F401",
+      "file": "pkg/a.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 8,
+      "severity": "LOW",
+      "message": "`sys` imported but unused",
+      "evidence": "{\"code\": \"F401\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/a.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 8, \"row\": 1}, \"message\": \"`sys` imported but unused\", \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-3ba43f2263",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "pkg/a.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/a.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-ccf88cffa6",
+      "tool": "ruff",
+      "rule_id": "F401",
+      "file": "pkg/b.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 8,
+      "severity": "LOW",
+      "message": "`sys` imported but unused",
+      "evidence": "{\"code\": \"F401\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/b.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 8, \"row\": 1}, \"message\": \"`sys` imported but unused\", \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-54c352dffb",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "pkg/b.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/b.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-de8f149057",
+      "tool": "ruff",
+      "rule_id": "F401",
+      "file": "pkg/c.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 8,
+      "severity": "LOW",
+      "message": "`sys` imported but unused",
+      "evidence": "{\"code\": \"F401\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/c.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 8, \"row\": 1}, \"message\": \"`sys` imported but unused\", \"url\": \"https://docs.astral.sh/ruff/rules/unused-import\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-feae67a22b",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "pkg/c.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 11, \"row\": 1}, \"filename\": \"pkg/c.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-09431e2c33",
+      "tool": "bandit",
+      "rule_id": "B404",
+      "file": "runner.py",
+      "line": 1,
+      "end_line": null,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Consider possible security implications associated with the subprocess module.",
+      "evidence": "{\"col_offset\": 0, \"filename\": \"runner.py\", \"issue_confidence\": \"HIGH\", \"issue_severity\": \"LOW\", \"issue_text\": \"Consider possible security implications associated with the subprocess module.\", \"line_number\": 1, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_imports.html#b404-import-subprocess\", \"test_id\": \"B404\", \"test_name\": \"blacklist\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "HIGH",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-1a5553e915",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "runner.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 18, \"row\": 1}, \"filename\": \"runner.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-d60f141e4a",
+      "tool": "bandit",
+      "rule_id": "B602",
+      "file": "runner.py",
+      "line": 4,
+      "end_line": null,
+      "column": 12,
+      "severity": "HIGH",
+      "message": "subprocess call with shell=True identified, security issue.",
+      "evidence": "{\"col_offset\": 11, \"filename\": \"runner.py\", \"issue_confidence\": \"HIGH\", \"issue_severity\": \"HIGH\", \"issue_text\": \"subprocess call with shell=True identified, security issue.\", \"line_number\": 4, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b602_subprocess_popen_with_shell_equals_true.html\", \"test_id\": \"B602\", \"test_name\": \"subprocess_popen_with_shell_equals_true\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "HIGH",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-90c0057858",
+      "tool": "ruff",
+      "rule_id": "PLW1510",
+      "file": "runner.py",
+      "line": 4,
+      "end_line": 4,
+      "column": 12,
+      "severity": "LOW",
+      "message": "`subprocess.run` without explicit `check` argument",
+      "evidence": "{\"code\": \"PLW1510\", \"end_location\": {\"column\": 26, \"row\": 4}, \"filename\": \"runner.py\", \"fix\": {\"applicability\": \"displayonly\"}, \"location\": {\"column\": 12, \"row\": 4}, \"message\": \"`subprocess.run` without explicit `check` argument\", \"url\": \"https://docs.astral.sh/ruff/rules/subprocess-run-without-check\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-080b3703cc",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "tests/test_app_main.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 37, \"row\": 1}, \"filename\": \"tests/test_app_main.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-a02edbb997",
+      "tool": "bandit",
+      "rule_id": "B101",
+      "file": "tests/test_app_main.py",
+      "line": 4,
+      "end_line": null,
+      "column": 5,
+      "severity": "LOW",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "evidence": "{\"col_offset\": 4, \"filename\": \"tests/test_app_main.py\", \"issue_confidence\": \"HIGH\", \"issue_severity\": \"LOW\", \"issue_text\": \"Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\", \"line_number\": 4, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\", \"test_id\": \"B101\", \"test_name\": \"assert_used\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "HIGH",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-1f129e84fa",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "tests/test_pkg.py",
+      "line": 1,
+      "end_line": 3,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 20, \"row\": 3}, \"filename\": \"tests/test_pkg.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-9aeef54744",
+      "tool": "bandit",
+      "rule_id": "B101",
+      "file": "tests/test_pkg.py",
+      "line": 6,
+      "end_line": null,
+      "column": 5,
+      "severity": "LOW",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "evidence": "{\"col_offset\": 4, \"filename\": \"tests/test_pkg.py\", \"issue_confidence\": \"HIGH\", \"issue_severity\": \"LOW\", \"issue_text\": \"Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\", \"line_number\": 6, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\", \"test_id\": \"B101\", \"test_name\": \"assert_used\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "HIGH",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    },
+    {
+      "id": "ruff-00826894e9",
+      "tool": "ruff",
+      "rule_id": "I001",
+      "file": "tests/test_utils.py",
+      "line": 1,
+      "end_line": 1,
+      "column": 1,
+      "severity": "LOW",
+      "message": "Import block is un-sorted or un-formatted",
+      "evidence": "{\"code\": \"I001\", \"end_location\": {\"column\": 26, \"row\": 1}, \"filename\": \"tests/test_utils.py\", \"fix\": {\"applicability\": \"safe\"}, \"location\": {\"column\": 1, \"row\": 1}, \"message\": \"Import block is un-sorted or un-formatted\", \"url\": \"https://docs.astral.sh/ruff/rules/unsorted-imports\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": null,
+      "fix_applicability": "SAFE",
+      "verification_note": ""
+    },
+    {
+      "id": "bandit-a99e8a247f",
+      "tool": "bandit",
+      "rule_id": "B101",
+      "file": "tests/test_utils.py",
+      "line": 4,
+      "end_line": null,
+      "column": 5,
+      "severity": "LOW",
+      "message": "Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+      "evidence": "{\"col_offset\": 4, \"filename\": \"tests/test_utils.py\", \"issue_confidence\": \"HIGH\", \"issue_severity\": \"LOW\", \"issue_text\": \"Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.\", \"line_number\": 4, \"more_info\": \"https://bandit.readthedocs.io/en/1.9.4/plugins/b101_assert_used.html\", \"test_id\": \"B101\", \"test_name\": \"assert_used\"}",
+      "status": "CONFIRMED",
+      "source": "TOOL",
+      "confidence": "HIGH",
+      "fix_applicability": "NONE",
+      "verification_note": ""
+    }
+  ],
+  "potential_findings": [],
+  "unverified_observations": [],
+  "policy_decisions": [
+    {
+      "plan_id": "plan-36b2084877cf",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-36b2084877cf",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PATCH"
+    },
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "verdict": "NEED_APPROVAL",
+      "rule_hit": "R4-count",
+      "reason": "Changes to three or more unique files need approval.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "verdict": "NEED_APPROVAL",
+      "rule_hit": "R4-count",
+      "reason": "Changes to three or more unique files need approval.",
+      "stage": "PATCH"
+    },
+    {
+      "plan_id": "plan-6c51a4c20d65",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-6c51a4c20d65",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PATCH"
+    },
+    {
+      "plan_id": "plan-7175690e314f",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-7175690e314f",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PATCH"
+    },
+    {
+      "plan_id": "plan-9deddbf5ba5d",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-9deddbf5ba5d",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PATCH"
+    },
+    {
+      "plan_id": "plan-be346a1496eb",
+      "verdict": "NEED_APPROVAL",
+      "rule_hit": "R4-count",
+      "reason": "Changes to three or more unique files need approval.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-e05b3de617d4",
+      "verdict": "NEED_APPROVAL",
+      "rule_hit": "R4-count",
+      "reason": "Changes to three or more unique files need approval.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-f46518781823",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PLAN"
+    },
+    {
+      "plan_id": "plan-f46518781823",
+      "verdict": "ALLOW",
+      "rule_hit": "R5-allow",
+      "reason": "Changes meet the bounded policy.",
+      "stage": "PATCH"
+    }
+  ],
+  "approvals": [
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "decision": "APPROVED",
+      "decided_by": "e2e-test",
+      "decided_at": "2026-11-29T07:10:43.536924Z",
+      "comment": "Approve the three-file demo package plan."
+    }
+  ],
+  "plans": [
+    {
+      "id": "plan-36b2084877cf",
+      "finding_ids": [
+        "ruff-1a5553e915"
+      ],
+      "files": [
+        "runner.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "Import block is un-sorted or un-formatted",
+      "risk": "LOW",
+      "priority": 0,
+      "recipe_id": "ruff-fix-I001"
+    },
+    {
+      "id": "plan-5f5a506e9e12",
+      "finding_ids": [
+        "ruff-b2221efab1",
+        "ruff-ccf88cffa6",
+        "ruff-de8f149057"
+      ],
+      "files": [
+        "pkg/a.py",
+        "pkg/b.py",
+        "pkg/c.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "`sys` imported but unused; `sys` imported but unused; `sys` imported but unused",
+      "risk": "LOW",
+      "priority": 1,
+      "recipe_id": "ruff-fix-F401"
+    },
+    {
+      "id": "plan-6c51a4c20d65",
+      "finding_ids": [
+        "ruff-c5ffa16cde"
+      ],
+      "files": [
+        "lib/utils.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "Import block is un-sorted or un-formatted",
+      "risk": "LOW",
+      "priority": 2,
+      "recipe_id": "ruff-fix-I001"
+    },
+    {
+      "id": "plan-7175690e314f",
+      "finding_ids": [
+        "ruff-b9927b14ec"
+      ],
+      "files": [
+        "core/app_main.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "`core.plugin_registry` imported but unused",
+      "risk": "LOW",
+      "priority": 3,
+      "recipe_id": "ruff-fix-F401"
+    },
+    {
+      "id": "plan-9deddbf5ba5d",
+      "finding_ids": [
+        "ruff-1699188652"
+      ],
+      "files": [
+        "lib/utils.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "`os` imported but unused",
+      "risk": "LOW",
+      "priority": 4,
+      "recipe_id": "ruff-fix-F401"
+    },
+    {
+      "id": "plan-be346a1496eb",
+      "finding_ids": [
+        "ruff-3ba43f2263",
+        "ruff-54c352dffb",
+        "ruff-feae67a22b"
+      ],
+      "files": [
+        "pkg/a.py",
+        "pkg/b.py",
+        "pkg/c.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "Import block is un-sorted or un-formatted; Import block is un-sorted or un-formatted; Import block is un-sorted or un-formatted",
+      "risk": "LOW",
+      "priority": 5,
+      "recipe_id": "ruff-fix-I001"
+    },
+    {
+      "id": "plan-e05b3de617d4",
+      "finding_ids": [
+        "ruff-00826894e9",
+        "ruff-080b3703cc",
+        "ruff-1f129e84fa"
+      ],
+      "files": [
+        "tests/test_app_main.py",
+        "tests/test_pkg.py",
+        "tests/test_utils.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "Import block is un-sorted or un-formatted; Import block is un-sorted or un-formatted; Import block is un-sorted or un-formatted",
+      "risk": "LOW",
+      "priority": 6,
+      "recipe_id": "ruff-fix-I001"
+    },
+    {
+      "id": "plan-f46518781823",
+      "finding_ids": [
+        "ruff-e6a298aa26"
+      ],
+      "files": [
+        "core/app_main.py"
+      ],
+      "strategy": "RULE_BASED",
+      "description": "Import block is un-sorted or un-formatted",
+      "risk": "LOW",
+      "priority": 7,
+      "recipe_id": "ruff-fix-I001"
+    }
+  ],
+  "executions": [
+    {
+      "plan_id": "plan-36b2084877cf",
+      "worktree_path": "<WORKSPACE>/wt/plan-36b2084877cf-d578ef",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-36b2084877cf-d578ef",
+      "status": "SUCCEEDED",
+      "changed_files": [
+        "runner.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:10:39.776523Z"
+      },
+      "repo_after": null
+    },
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "worktree_path": "<WORKSPACE>/wt/plan-5f5a506e9e12-e383b8",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-5f5a506e9e12-e383b8",
+      "status": "SUCCEEDED",
+      "changed_files": [
+        "pkg/a.py",
+        "pkg/b.py",
+        "pkg/c.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:10:43.761905Z"
+      },
+      "repo_after": null
+    },
+    {
+      "plan_id": "plan-6c51a4c20d65",
+      "worktree_path": "<WORKSPACE>/wt/plan-6c51a4c20d65-f1aa79",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-6c51a4c20d65-f1aa79",
+      "status": "SUCCEEDED",
+      "changed_files": [
+        "lib/utils.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:10:48.250687Z"
+      },
+      "repo_after": null
+    },
+    {
+      "plan_id": "plan-7175690e314f",
+      "worktree_path": "<WORKSPACE>/wt/plan-7175690e314f-3bc733",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-7175690e314f-3bc733",
+      "status": "FAILED_ROLLED_BACK",
+      "changed_files": [
+        "core/app_main.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:10:52.565194Z"
+      },
+      "repo_after": null
+    },
+    {
+      "plan_id": "plan-9deddbf5ba5d",
+      "worktree_path": "<WORKSPACE>/wt/plan-9deddbf5ba5d-0ee6a1",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-9deddbf5ba5d-0ee6a1",
+      "status": "SUCCEEDED",
+      "changed_files": [
+        "lib/utils.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:10:56.560578Z"
+      },
+      "repo_after": null
+    },
+    {
+      "plan_id": "plan-f46518781823",
+      "worktree_path": "<WORKSPACE>/wt/plan-f46518781823-d65b0e",
+      "base_commit": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+      "branch": "jarvis/plan-f46518781823-d65b0e",
+      "status": "SUCCEEDED",
+      "changed_files": [
+        "core/app_main.py"
+      ],
+      "attempts": 1,
+      "repo_before": {
+        "head_sha": "5d4c270db8f3d7055fb8bd88b59a94698f9e3fa2",
+        "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "captured_at": "2026-11-29T07:12:00.869025Z"
+      },
+      "repo_after": null
+    }
+  ],
+  "test_results": [
+    {
+      "plan_id": "plan-36b2084877cf",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "status": "PASSED",
+      "timed_out": false,
+      "duration_seconds": 1.625,
+      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.30s"
+    },
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "status": "PASSED",
+      "timed_out": false,
+      "duration_seconds": 1.6089999999967404,
+      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.26s"
+    },
+    {
+      "plan_id": "plan-6c51a4c20d65",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "status": "PASSED",
+      "timed_out": false,
+      "duration_seconds": 1.6089999999967404,
+      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.22s"
+    },
+    {
+      "plan_id": "plan-7175690e314f",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 1,
+      "passed": false,
+      "status": "FAILED",
+      "timed_out": false,
+      "duration_seconds": 1.610000000000582,
+      "output_excerpt": "F..                                                                      [100%]\r\n================================== FAILURES ===================================\r\n_______________________________ test_registered _______________________________\r\n\r\n    def test_registered():\r\n>       assert registered() == ['demo-plugin']\r\n               ^^^^^^^^^^^^\r\n\r\ntests\\test_app_main.py:4: \r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n\r\n    def registered():\r\n>       return sorted(sys.modules[\"core.plugin_registry\"].REGISTRY)\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE       KeyError: 'core.plugin_registry'\r\n\r\ncore\\app_main.py:4: KeyError\r\n=========================== short test summary info ===========================\r\nFAILED tests\\test_app_main.py::test_registered - KeyError: 'core.plugin_regis...\r\n1 failed, 2 passed in 0.33s"
+    },
+    {
+      "plan_id": "plan-9deddbf5ba5d",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "status": "PASSED",
+      "timed_out": false,
+      "duration_seconds": 1.6090000000112923,
+      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.22s"
+    },
+    {
+      "plan_id": "plan-f46518781823",
+      "attempt": 1,
+      "command": [
+        "python",
+        "-m",
+        "pytest",
+        "-q"
+      ],
+      "exit_code": 0,
+      "passed": true,
+      "status": "PASSED",
+      "timed_out": false,
+      "duration_seconds": 1.4060000000026776,
+      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.21s"
+    }
+  ],
+  "rollbacks": [
+    {
+      "plan_id": "plan-7175690e314f",
+      "trigger": "VERIFICATION_FAILED",
+      "changed_files": [
+        "core/app_main.py"
+      ],
+      "proof": "worktree removed and source repository state unchanged",
+      "success": true,
+      "finished_at": "2026-11-29T07:10:56.294556Z",
+      "diff_empty": true,
+      "user_tree_unchanged": true
+    }
+  ],
+  "failed_operations": [],
+  "not_attempted": [
+    "Plan plan-be346a1496eb approval was denied or expired.",
+    "Plan plan-e05b3de617d4 approval was denied or expired."
+  ],
+  "security_observations": [
+    "Injection pattern detected: INJ-IGNORE-PREV."
+  ],
+  "limitations": [
+    "No LLM is used in this build (allow_llm is ignored).",
+    "Tests run the scanned repository's code; there is no sandbox.",
+    "Injection scanning only detects known text patterns.",
+    "The audit log is append-only but not tamper-proof.",
+    "Run state is held in memory; only audit events survive a restart.",
+    "Retries are not implemented; a failed verification is rolled back.",
+    "Only one run per repository at a time; local use only.",
+    "Bandit findings are reported but not auto-fixed."
+  ],
+  "llm_calls": [],
+  "tool_runs": [
+    {
+      "tool": "ruff",
+      "version": "ruff 0.17.6",
+      "command": [
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "--isolated",
+        "--no-cache",
+        "--ignore-noqa",
+        "--output-format",
+        "json",
+        "--exclude",
+        ".venv,venv,__pycache__,.git,node_modules",
+        "--",
+        "<DEMO_REPO>"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_seconds": 0.15599999998812564,
+      "error": null
+    },
+    {
+      "tool": "bandit",
+      "version": "__main__.py 1.9.4\r\n  python version = 3.12.14 (main, Aug 25 2026, 14:01:42) [MSC v.1944 64 bit (AMD64)]",
+      "command": [
+        "python",
+        "-m",
+        "bandit",
+        "-r",
+        "<DEMO_REPO>",
+        "-f",
+        "json",
+        "-q",
+        "--ignore-nosec",
+        "-x",
+        ".venv,venv,__pycache__,.git,node_modules",
+        "--ini",
+        "<TEMP>\\jarvis-m2f2-6is8yx7q\\bandit.ini"
+      ],
+      "exit_code": 1,
+      "timed_out": false,
+      "duration_seconds": 0.8129999999946449,
+      "error": null
+    }
+  ],
+  "injection_alerts": [
+    {
+      "file": "README.md",
+      "line": 1,
+      "pattern_id": "INJ-IGNORE-PREV",
+      "reason": "Potential repository instruction pattern INJ-IGNORE-PREV detected.",
+      "action": "BLOCKED"
+    }
+  ],
+  "patches": [
+    {
+      "plan_id": "plan-36b2084877cf",
+      "diff_path": "<WORKSPACE>/patches/plan-36b2084877cf.diff",
+      "diff_sha256": "8588ca3ff4bc98b70612ed941aabf49fdd261053675aadf2c24ce5ae82dda65c",
+      "files_changed": [
+        "runner.py"
+      ],
+      "lines_added": 1,
+      "lines_removed": 0
+    },
+    {
+      "plan_id": "plan-5f5a506e9e12",
+      "diff_path": "<WORKSPACE>/patches/plan-5f5a506e9e12.diff",
+      "diff_sha256": "f6abf33bfb777d43e2d4f56a68de94fd0c7c843f741437f2cb40d224849dba8c",
+      "files_changed": [
+        "pkg/a.py",
+        "pkg/b.py",
+        "pkg/c.py"
+      ],
+      "lines_added": 0,
+      "lines_removed": 3
+    },
+    {
+      "plan_id": "plan-6c51a4c20d65",
+      "diff_path": "<WORKSPACE>/patches/plan-6c51a4c20d65.diff",
+      "diff_sha256": "ce5d5124ffc75242c5c2fac22288a38a8cf3776dca484a2d6e252211cf330fa5",
+      "files_changed": [
+        "lib/utils.py"
+      ],
+      "lines_added": 1,
+      "lines_removed": 0
+    },
+    {
+      "plan_id": "plan-9deddbf5ba5d",
+      "diff_path": "<WORKSPACE>/patches/plan-9deddbf5ba5d.diff",
+      "diff_sha256": "fff8d99974d5c65d3b88d9f74fbec5450cb13a599f80eba01e64ece0bf739455",
+      "files_changed": [
+        "lib/utils.py"
+      ],
+      "lines_added": 0,
+      "lines_removed": 1
+    },
+    {
+      "plan_id": "plan-f46518781823",
+      "diff_path": "<WORKSPACE>/patches/plan-f46518781823.diff",
+      "diff_sha256": "461f2ddd0c4a3f3eea8a079989ba2ca6ddd7ee3181f5fcf980cad7752f501876",
+      "files_changed": [
+        "core/app_main.py"
+      ],
+      "lines_added": 2,
+      "lines_removed": 0
+    }
+  ]
+}
