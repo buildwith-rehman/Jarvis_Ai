@@ -96,5 +96,5 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 
 # Project history
 
-Planning and initial implementation began on 25 November 2026, before the official kickoff on 27 November 2026. Work continued through the official window and finished on 29 November 2026. Tool: OpenAI Codex generated code under the team lead's review; no LLM runs inside JARVIS itself.
+The official project window ran from Friday, 27 November 2026, through Sunday, 29 November 2026. The `2026-11-24` segment in the local Codex workspace path is a folder label, not the official kickoff date. Tool: OpenAI Codex generated code under the team lead's review; no LLM runs inside JARVIS itself.
 
