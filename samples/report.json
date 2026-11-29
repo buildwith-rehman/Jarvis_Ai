@@ -1,8 +1,8 @@
 {
   "run_id": "sample-run",
   "repo_path": "/example/repository",
-  "started_at": "2026-11-29T11:44:14.685176Z",
-  "finished_at": "2026-11-29T11:44:14.685176Z",
+  "started_at": "2026-11-29T12:32:15.864670Z",
+  "finished_at": "2026-11-29T12:32:15.864670Z",
   "final_state": "COMPLETED",
   "repository": null,
   "confirmed_findings": [],

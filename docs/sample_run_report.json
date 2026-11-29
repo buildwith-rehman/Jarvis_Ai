@@ -1,8 +1,8 @@
 {
-  "run_id": "run-7b398a61aba1",
+  "run_id": "run-72a2f48cb76a",
   "repo_path": "<DEMO_REPO>",
-  "started_at": "2026-11-29T11:41:57.312188Z",
-  "finished_at": "2026-11-29T11:43:32.536198Z",
+  "started_at": "2026-11-29T12:32:18.313188Z",
+  "finished_at": "2026-11-29T12:33:55.963784Z",
   "final_state": "COMPLETED",
   "repository": {
     "root": "<DEMO_REPO>",
@@ -550,7 +550,7 @@
       "plan_id": "plan-5f5a506e9e12",
       "decision": "APPROVED",
       "decided_by": "e2e-test",
-      "decided_at": "2026-11-29T11:42:03.943110Z",
+      "decided_at": "2026-11-29T12:32:28.473746Z",
       "comment": "Approve the three-file demo package plan."
     }
   ],
@@ -683,26 +683,26 @@
   "executions": [
     {
       "plan_id": "plan-36b2084877cf",
-      "worktree_path": "<WORKSPACE>/wt/plan-36b2084877cf-82c3d7",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-36b2084877cf-82c3d7",
+      "worktree_path": "<WORKSPACE>/wt/plan-36b2084877cf-2c40f1",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-36b2084877cf-2c40f1",
       "status": "SUCCEEDED",
       "changed_files": [
         "runner.py"
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:42:00.151517Z"
+        "captured_at": "2026-11-29T12:32:22.327641Z"
       },
       "repo_after": null
     },
     {
       "plan_id": "plan-5f5a506e9e12",
-      "worktree_path": "<WORKSPACE>/wt/plan-5f5a506e9e12-93a18d",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-5f5a506e9e12-93a18d",
+      "worktree_path": "<WORKSPACE>/wt/plan-5f5a506e9e12-afa0e6",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-5f5a506e9e12-afa0e6",
       "status": "SUCCEEDED",
       "changed_files": [
         "pkg/a.py",
@@ -711,77 +711,77 @@
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:42:04.350980Z"
+        "captured_at": "2026-11-29T12:32:28.879710Z"
       },
       "repo_after": null
     },
     {
       "plan_id": "plan-6c51a4c20d65",
-      "worktree_path": "<WORKSPACE>/wt/plan-6c51a4c20d65-e0c0d5",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-6c51a4c20d65-e0c0d5",
+      "worktree_path": "<WORKSPACE>/wt/plan-6c51a4c20d65-061b4d",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-6c51a4c20d65-061b4d",
       "status": "SUCCEEDED",
       "changed_files": [
         "lib/utils.py"
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:42:11.102208Z"
+        "captured_at": "2026-11-29T12:32:34.812778Z"
       },
       "repo_after": null
     },
     {
       "plan_id": "plan-7175690e314f",
-      "worktree_path": "<WORKSPACE>/wt/plan-7175690e314f-60951a",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-7175690e314f-60951a",
+      "worktree_path": "<WORKSPACE>/wt/plan-7175690e314f-25df48",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-7175690e314f-25df48",
       "status": "FAILED_ROLLED_BACK",
       "changed_files": [
         "core/app_main.py"
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:42:17.244157Z"
+        "captured_at": "2026-11-29T12:32:39.611635Z"
       },
       "repo_after": null
     },
     {
       "plan_id": "plan-9deddbf5ba5d",
-      "worktree_path": "<WORKSPACE>/wt/plan-9deddbf5ba5d-50480a",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-9deddbf5ba5d-50480a",
+      "worktree_path": "<WORKSPACE>/wt/plan-9deddbf5ba5d-8a170e",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-9deddbf5ba5d-8a170e",
       "status": "SUCCEEDED",
       "changed_files": [
         "lib/utils.py"
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:42:23.355328Z"
+        "captured_at": "2026-11-29T12:32:44.681629Z"
       },
       "repo_after": null
     },
     {
       "plan_id": "plan-f46518781823",
-      "worktree_path": "<WORKSPACE>/wt/plan-f46518781823-5a6c86",
-      "base_commit": "19d943d5e5bdbc867cbf5412570e39d28463650a",
-      "branch": "jarvis/plan-f46518781823-5a6c86",
+      "worktree_path": "<WORKSPACE>/wt/plan-f46518781823-4843fb",
+      "base_commit": "09654293d58029094443098130dd0ef2bfe6717f",
+      "branch": "jarvis/plan-f46518781823-4843fb",
       "status": "SUCCEEDED",
       "changed_files": [
         "core/app_main.py"
       ],
       "attempts": 1,
       "repo_before": {
-        "head_sha": "19d943d5e5bdbc867cbf5412570e39d28463650a",
+        "head_sha": "09654293d58029094443098130dd0ef2bfe6717f",
         "status_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "captured_at": "2026-11-29T11:43:28.256989Z"
+        "captured_at": "2026-11-29T12:33:50.253273Z"
       },
       "repo_after": null
     }
@@ -800,8 +800,8 @@
       "passed": true,
       "status": "PASSED",
       "timed_out": false,
-      "duration_seconds": 1.4210000000002765,
-      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.12s"
+      "duration_seconds": 2.6560000000026776,
+      "output_excerpt": "...                                                                      [100%]\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n3 passed, 1 warning in 0.17s"
     },
     {
       "plan_id": "plan-5f5a506e9e12",
@@ -816,8 +816,8 @@
       "passed": true,
       "status": "PASSED",
       "timed_out": false,
-      "duration_seconds": 2.4690000000009604,
-      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.24s"
+      "duration_seconds": 2.063000000001921,
+      "output_excerpt": "...                                                                      [100%]\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n3 passed, 1 warning in 0.26s"
     },
     {
       "plan_id": "plan-6c51a4c20d65",
@@ -832,8 +832,8 @@
       "passed": true,
       "status": "PASSED",
       "timed_out": false,
-      "duration_seconds": 2.4530000000013388,
-      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.24s"
+      "duration_seconds": 1.6090000000003783,
+      "output_excerpt": "...                                                                      [100%]\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n3 passed, 1 warning in 0.14s"
     },
     {
       "plan_id": "plan-7175690e314f",
@@ -848,8 +848,8 @@
       "passed": false,
       "status": "FAILED",
       "timed_out": false,
-      "duration_seconds": 2.6559999999990396,
-      "output_excerpt": "F..                                                                      [100%]\r\n================================== FAILURES ===================================\r\n_______________________________ test_registered _______________________________\r\n\r\n    def test_registered():\r\n>       assert registered() == ['demo-plugin']\r\n               ^^^^^^^^^^^^\r\n\r\ntests\\test_app_main.py:4: \r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n\r\n    def registered():\r\n>       return sorted(sys.modules[\"core.plugin_registry\"].REGISTRY)\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE       KeyError: 'core.plugin_registry'\r\n\r\ncore\\app_main.py:4: KeyError\r\n=========================== short test summary info ===========================\r\nFAILED tests\\test_app_main.py::test_registered - KeyError: 'core.plugin_regis...\r\n1 failed, 2 passed in 0.43s"
+      "duration_seconds": 1.6090000000003783,
+      "output_excerpt": "F..                                                                      [100%]\r\n================================== FAILURES ===================================\r\n_______________________________ test_registered _______________________________\r\n\r\n    def test_registered():\r\n>       assert registered() == ['demo-plugin']\r\n               ^^^^^^^^^^^^\r\n\r\ntests\\test_app_main.py:4: \r\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\r\n\r\n    def registered():\r\n>       return sorted(sys.modules[\"core.plugin_registry\"].REGISTRY)\r\n                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\r\nE       KeyError: 'core.plugin_registry'\r\n\r\ncore\\app_main.py:4: KeyError\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:439\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:439: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\lastfailed: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/lastfailed\", current_lastfailed)\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n=========================== short test summary info ===========================\r\nFAILED tests\\test_app_main.py::test_registered - KeyError: 'core.plugin_regis...\r\n1 failed, 2 passed, 2 warnings in 0.24s"
     },
     {
       "plan_id": "plan-9deddbf5ba5d",
@@ -864,8 +864,8 @@
       "passed": true,
       "status": "PASSED",
       "timed_out": false,
-      "duration_seconds": 1.609999999998763,
-      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.14s"
+      "duration_seconds": 1.610000000000582,
+      "output_excerpt": "...                                                                      [100%]\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n3 passed, 1 warning in 0.18s"
     },
     {
       "plan_id": "plan-f46518781823",
@@ -880,8 +880,8 @@
       "passed": true,
       "status": "PASSED",
       "timed_out": false,
-      "duration_seconds": 1.610000000000582,
-      "output_excerpt": "...                                                                      [100%]\r\n3 passed in 0.13s"
+      "duration_seconds": 2.5159999999996217,
+      "output_excerpt": "...                                                                      [100%]\r\n============================== warnings summary ===============================\r\n..\\..\\..\\..\\..\\..\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487\r\n  <HOME>\\Documents\\Codex\\2026-11-24\\so\\.venv\\Lib\\site-packages\\_pytest\\cacheprovider.py:487: PytestCacheWarning: could not create cache path <HOME>\\Documents\\Codex\\2026-11-24\\so\\.pytest_cache\\v\\cache\\nodeids: [WinError 5] Access is denied: '<LOCAL_PATH> GAMERS\\\\Documents\\\\Codex\\\\2026-11-24\\\\so\\\\.pytest_cache\\\\v\\\\cache'\r\n    config.cache.set(\"cache/nodeids\", sorted(str(n) for n in self.cached_nodeids))\r\n\r\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\r\n3 passed, 1 warning in 0.27s"
     }
   ],
   "rollbacks": [
@@ -893,7 +893,7 @@
       ],
       "proof": "worktree removed and source repository state unchanged",
       "success": true,
-      "finished_at": "2026-11-29T11:42:23.010483Z",
+      "finished_at": "2026-11-29T12:32:44.208535Z",
       "diff_empty": true,
       "user_tree_unchanged": true
     }
@@ -938,7 +938,7 @@
       ],
       "exit_code": 1,
       "timed_out": false,
-      "duration_seconds": 0.1710000000002765,
+      "duration_seconds": 0.23400000000037835,
       "error": null
     },
     {
@@ -957,11 +957,11 @@
         "-x",
         ".venv,venv,__pycache__,.git,node_modules",
         "--ini",
-        "<TEMP>\\jarvis-m2f2-0unxsph3\\bandit.ini"
+        "<TEMP>\\jarvis-m2f2-tycan5zy\\bandit.ini"
       ],
       "exit_code": 1,
       "timed_out": false,
-      "duration_seconds": 0.7969999999986612,
+      "duration_seconds": 1.25,
       "error": null
     }
   ],

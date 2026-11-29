@@ -3,14 +3,14 @@
     "run_id": "sample-run",
     "seq": 0,
     "type": "RUN_CREATED",
-    "timestamp": "2026-11-29T11:44:14.685176Z",
+    "timestamp": "2026-11-29T12:32:15.864670Z",
     "payload": {}
   },
   {
     "run_id": "sample-run",
     "seq": 1,
     "type": "OBSERVATION_RECORDED",
-    "timestamp": "2026-11-29T11:44:14.685176Z",
+    "timestamp": "2026-11-29T12:32:15.864670Z",
     "payload": {
       "from_state": "IDLE",
       "to_state": "INITIALIZING"
@@ -20,7 +20,7 @@
     "run_id": "sample-run",
     "seq": 2,
     "type": "RUN_COMPLETED",
-    "timestamp": "2026-11-29T11:44:14.685176Z",
+    "timestamp": "2026-11-29T12:32:15.864670Z",
     "payload": {}
   }
 ]
