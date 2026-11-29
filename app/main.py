@@ -5,6 +5,7 @@ Start the server with ``--host 127.0.0.1``.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import tempfile
 from pathlib import Path
@@ -68,11 +69,26 @@ def create_app(engine: Engine | None = None, *, kill_wait_seconds: float = 20.0,
         if not path.exists() or not path.is_dir():
             return _error("INVALID_REPOSITORY", "Repository path is invalid.", False, 422)
         try:
-            check = subprocess.run(["git", "-C", str(path.resolve()), "rev-parse", "--is-inside-work-tree"], capture_output=True, timeout=10, check=False, shell=False)
+            resolved_path = path.resolve()
+            check = subprocess.run(
+                ["git", "-C", str(resolved_path), "rev-parse", "--show-toplevel"],
+                capture_output=True,
+                timeout=10,
+                check=False,
+                shell=False,
+            )
         except (OSError, subprocess.TimeoutExpired):
             return _error("INVALID_REPOSITORY", "Repository path is invalid.", False, 422)
-        if check.returncode != 0 or check.stdout.decode("utf-8", errors="replace").strip() != "true":
+        if check.returncode != 0:
             return _error("INVALID_REPOSITORY", "Repository path is invalid.", False, 422)
+        repository_root = check.stdout.decode("utf-8", errors="replace").strip()
+        if os.path.normcase(os.path.realpath(repository_root)) != os.path.normcase(os.path.realpath(resolved_path)):
+            return _error(
+                "NOT_A_REPOSITORY_ROOT",
+                "repo_path must be the root of a Git repository",
+                True,
+                422,
+            )
         try:
             return RunCreated(run_id=runtime.start_run(body))
         except EngineError:
@@ -115,7 +131,14 @@ def create_app(engine: Engine | None = None, *, kill_wait_seconds: float = 20.0,
             state = runtime.get_status(run_id).state
             if state not in {RunState.COMPLETED, RunState.FAILED, RunState.STOPPED}:
                 return _error("RUN_IN_PROGRESS", "Run has not finished.", True, 409)
-            report_data = build_report(runtime.get_run_record(run_id))
+            finished_state = runtime.wait(run_id, 5.0)
+            record = runtime.get_run_record(run_id)
+            if (
+                finished_state not in {RunState.COMPLETED, RunState.FAILED, RunState.STOPPED}
+                or record.finished_at is None
+            ):
+                return _error("RUN_IN_PROGRESS", "Run has not finished.", True, 409)
+            report_data = build_report(record)
             if report_dir is not None:
                 destination = Path(report_dir)
                 destination.mkdir(parents=True, exist_ok=True)

@@ -1,4 +1,4 @@
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 python_files = ["test_*.py"]
-cache_dir = "work/.pytest_cache"
+markers = ["e2e: end-to-end tests that run the real pipeline"]

@@ -32,13 +32,18 @@ Start the local API with:
 python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
+If the `python` command is unavailable in PowerShell, run `.\.venv\Scripts\python.exe` instead.
+
 Do not use `--reload`, because run state is held in memory and a reload would erase a running run.
 
 Start the dashboard with:
 
 ```powershell
-streamlit run app/dashboard.py
+python -m streamlit run app/dashboard.py
 ```
+
+The dashboard reads `JARVIS_API_URL`, which defaults to `http://127.0.0.1:8000`.
+The API reads `JARVIS_WORKSPACE`; set it to a short writable path such as `C:\jarvis` if Windows path-length limits affect worktree creation.
 
 **Approval:** A plan that needs approval waits 10 minutes (600 s) before it is denied as `EXPIRED`.
 
@@ -48,21 +53,48 @@ streamlit run app/dashboard.py
 2. Start the API and dashboard as described in [Run](#run).
 3. Submit `<DEST>` as the repository path. It must be a clean Git repository root.
 
+For the scripted smoke run, start the API and then run:
+
+```powershell
+python scripts/demo_smoke.py
+```
+
+The script creates its demo repository outside the project and writes `report_smoke.json` in the current directory.
+
+# Test
+
+Run the unit tests:
+
+```powershell
+python -m pytest tests/unit -q
+```
+
+Run unit and end-to-end tests:
+
+```powershell
+python -m pytest tests -q
+```
+
+If pytest cannot create its temporary directory, add `--basetemp=work/pytest-tmp`.
+
 The report includes confirmed findings, policy outcomes, approvals, repairs, verification, and rollback evidence. Bandit findings are reported but not auto-fixed.
 
 # Limitations
 
 - No sandbox: tests run the scanned repository's code.
-- Local-only operation.
+- Local-only operation; the API binds to `127.0.0.1`.
 - The audit log is append-only but not tamper-proof.
 - The injection scanner detects known patterns only.
-- Run state is held in memory.
-- Retries are not implemented.
-- One run per repository.
+- Run state is held in memory; only the audit log survives an API restart.
+- Failed verification is rolled back; automatic retries are not implemented.
+- One active run per repository; use the API locally on `127.0.0.1`.
 - Bandit findings are reported but not auto-fixed.
-- No LLM is used in this build.
+- `allow_llm` is ignored; no LLM is used in this build.
+- Bandit reports zero medium/high findings and 29 low findings (B404/B603/B607) in controlled subprocess calls using argument lists without a shell.
+- Requires Git and Python 3.11 or newer on Windows or Linux.
 - The API has no authentication; run it only on 127.0.0.1.
 
 # Project history
 
-Project work window: Friday, November 27, 2026 through Sunday, November 29, 2026.
+Planning and initial implementation began on 25 November 2026, before the official kickoff on 27 November 2026. Work continued through the official window and finished on 29 November 2026. Tool: OpenAI Codex generated code under the team lead's review; no LLM runs inside JARVIS itself.
+

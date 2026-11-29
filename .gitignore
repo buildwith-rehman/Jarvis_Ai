@@ -18,3 +18,8 @@ outputs/
 *.db-shm
 *.pem
 *.key
+
+UsersGLOBAL/
+reports/
+.streamlit/secrets.toml
+report_smoke.json

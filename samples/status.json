@@ -1,0 +1,12 @@
+{
+  "run_id": "sample-run",
+  "state": "COMPLETED",
+  "current_plan_id": null,
+  "attempt": 0,
+  "updated_at": "2026-11-29T11:44:14.685176Z",
+  "error": null,
+  "llm_enabled": false,
+  "llm_calls_used": 0,
+  "llm_calls_remaining": null,
+  "stop_requested": false
+}

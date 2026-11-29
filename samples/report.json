@@ -1,0 +1,27 @@
+{
+  "run_id": "sample-run",
+  "repo_path": "/example/repository",
+  "started_at": "2026-11-29T11:44:14.685176Z",
+  "finished_at": "2026-11-29T11:44:14.685176Z",
+  "final_state": "COMPLETED",
+  "repository": null,
+  "confirmed_findings": [],
+  "potential_findings": [],
+  "unverified_observations": [],
+  "policy_decisions": [],
+  "approvals": [],
+  "plans": [],
+  "executions": [],
+  "test_results": [],
+  "rollbacks": [],
+  "failed_operations": [],
+  "not_attempted": [],
+  "security_observations": [],
+  "limitations": [
+    "Sample report contains no repository scan data."
+  ],
+  "llm_calls": [],
+  "tool_runs": [],
+  "injection_alerts": [],
+  "patches": []
+}
