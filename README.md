@@ -97,5 +97,5 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 
 # Project history
 
-The official project window ran from Friday, 27 November 2026, through Sunday, 29 November 2026. The `2026-11-24` segment in the local Codex workspace path is a folder label, not the official kickoff date. Tool: OpenAI Codex generated code under the team lead's review; no LLM runs inside JARVIS itself.
+An earlier project history entry recorded that planning and initial implementation began on 25 November 2026, before the official Agentware kickoff. The official 72-hour build window ran from 27 November 2026 at 18:00 UTC (11:00 PM PKT) to 30 November 2026 at 18:00 UTC (11:00 PM PKT). Verify with the organizers whether the 25 November entry referred to code written before kickoff. JARVIS was built with OpenAI Codex under the team's review; no LLM runs inside JARVIS itself.
 
