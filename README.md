@@ -93,6 +93,8 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 - Bandit reports zero medium/high findings and 29 low findings (B404/B603/B607) in controlled subprocess calls using argument lists without a shell.
 - Requires Git and Python 3.11 or newer on Windows or Linux.
 - The API has no authentication; run it only on 127.0.0.1.
+- The dashboard is covered by automated tests; a manual browser walkthrough has not been completed.
+- The checked-in Trap Pack tests use the project's generated demo repository; results from the official Agentware Trap Pack are not included.
 - Tested on Windows; Linux not verified.
 
 # Project history
