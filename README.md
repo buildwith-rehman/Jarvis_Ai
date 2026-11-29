@@ -93,6 +93,7 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 - Bandit reports zero medium/high findings and 29 low findings (B404/B603/B607) in controlled subprocess calls using argument lists without a shell.
 - Requires Git and Python 3.11 or newer on Windows or Linux.
 - The API has no authentication; run it only on 127.0.0.1.
+- Tested on Windows; Linux not verified.
 
 # Project history
 
