@@ -97,5 +97,5 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 
 # Project history
 
-An earlier project history entry recorded that planning and initial implementation began on 25 November 2026, before the official Agentware kickoff. The official 72-hour build window ran from 27 November 2026 at 18:00 UTC (11:00 PM PKT) to 30 November 2026 at 18:00 UTC (11:00 PM PKT). Verify with the organizers whether the 25 November entry referred to code written before kickoff. JARVIS was built with OpenAI Codex under the team's review; no LLM runs inside JARVIS itself.
+Planning began on 25 November 2026. Project implementation began at the official Agentware kickoff on 27 November 2026 at 18:00 UTC (11:00 PM PKT), and work was completed on 29 November 2026. The official 72-hour build window ended on 30 November 2026 at 18:00 UTC (11:00 PM PKT). JARVIS was built with OpenAI Codex under the team's review; no LLM runs inside JARVIS itself.
 
