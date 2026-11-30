@@ -137,6 +137,7 @@ def test_live_http_pipeline_smoke(tmp_path: Path) -> None:
             )
             assert output_lines["FINAL_STATE"] == "COMPLETED"
             assert output_lines["REPORT_DEGRADED"] == "false"
+            assert output_lines["REPORT_WRITTEN"] == "true"
 
             raw_report = report_path.read_text(encoding="utf-8")
             report = RunReport.model_validate_json(raw_report)
@@ -155,6 +156,17 @@ def test_live_http_pipeline_smoke(tmp_path: Path) -> None:
             assert printed_outcomes[plans_by_directory["lib"].id] == "SUCCEEDED"
             assert printed_outcomes[plans_by_directory["core"].id] == "FAILED_ROLLED_BACK"
             assert printed_outcomes[plans_by_directory["pkg"].id] == "SUCCEEDED"
+            assert int(output_lines["DEMO_APPROVALS_SUBMITTED"]) == len(report.approvals)
+            plan_summary = json.loads(output_lines["PLAN_SUMMARY"])
+            summary_by_id = {item["plan_id"]: item for item in plan_summary}
+            for directory, expected_status in (
+                ("lib", "SUCCEEDED"),
+                ("core", "FAILED_ROLLED_BACK"),
+                ("pkg", "SUCCEEDED"),
+            ):
+                plan = plans_by_directory[directory]
+                assert summary_by_id[plan.id]["status"] == expected_status
+                assert summary_by_id[plan.id]["files"] == plan.files
         finally:
             try:
                 _terminate_process_tree(server)

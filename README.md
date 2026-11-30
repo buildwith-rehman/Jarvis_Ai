@@ -59,7 +59,7 @@ For the scripted smoke run, start the API and then run:
 python scripts/demo_smoke.py
 ```
 
-The script creates its demo repository outside the project and writes `report_smoke.json` in the current directory.
+The script creates its demo repository outside the project and writes `report_smoke.json` in the current directory. It prints plan file/status summaries and the number of approvals submitted by the demo harness. The harness automatically approves approval-gated plans only in its generated disposable demo repository; this is not a human approval and must not be presented as one.
 
 # Test
 

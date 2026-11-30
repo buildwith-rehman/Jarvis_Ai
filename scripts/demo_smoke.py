@@ -92,6 +92,7 @@ def run_smoke(destination: Path, report_path: Path) -> int:
     if report_data.get("degraded"):
         confirmed_count = 0
         outcomes: dict[str, str] = {}
+        plan_summary: list[dict[str, object]] = []
         report_degraded = True
     else:
         confirmed_count = len(report_data.get("confirmed_findings", []))
@@ -99,13 +100,23 @@ def run_smoke(destination: Path, report_path: Path) -> int:
             execution["plan_id"]: execution["status"]
             for execution in report_data.get("executions", [])
         }
+        files_by_plan = {
+            plan["id"]: plan.get("files", []) for plan in report_data.get("plans", [])
+        }
+        plan_summary = [
+            {"plan_id": plan_id, "files": files_by_plan.get(plan_id, []), "status": status}
+            for plan_id, status in outcomes.items()
+        ]
         report_degraded = False
 
     print("STATE_SEQUENCE=" + " -> ".join(state_sequence))
     print("FINAL_STATE=" + final_state)
     print("PLAN_OUTCOMES=" + json.dumps(outcomes, sort_keys=True))
+    print("PLAN_SUMMARY=" + json.dumps(plan_summary, sort_keys=True))
+    print("DEMO_APPROVALS_SUBMITTED=" + str(len(approved_plans)))
     print("CONFIRMED_FINDINGS=" + str(confirmed_count))
     print("REPORT_DEGRADED=" + str(report_degraded).lower())
+    print("REPORT_WRITTEN=true")
 
     return 0 if final_state == "COMPLETED" and not report_degraded else 1
 
