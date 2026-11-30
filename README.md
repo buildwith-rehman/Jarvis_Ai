@@ -26,19 +26,24 @@ python -m pip install -r requirements.txt
 
 # Run
 
-Start the local API with:
+Windows PowerShell (after creating `.venv`):
 
 ```powershell
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
-
-If the `python` command is unavailable in PowerShell, run `.\.venv\Scripts\python.exe` instead.
 
 Do not use `--reload`, because run state is held in memory and a reload would erase a running run.
 
-Start the dashboard with:
+Start the dashboard in a second PowerShell window:
 
 ```powershell
+.\.venv\Scripts\python.exe -m streamlit run app/dashboard.py
+```
+
+Linux/macOS (after activating `.venv`):
+
+```sh
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 python -m streamlit run app/dashboard.py
 ```
 
@@ -49,31 +54,33 @@ The API reads `JARVIS_WORKSPACE`; set it to a short writable path such as `C:\ja
 
 # Demo
 
-1. Run `python -m trap_pack.build_demo_repo <DEST>`, where `<DEST>` is an empty folder outside this project.
+1. Create a demo repository outside this project. On Windows run `.\.venv\Scripts\python.exe -m trap_pack.build_demo_repo <DEST>`; on Linux/macOS run `python -m trap_pack.build_demo_repo <DEST>`. `<DEST>` must be a new or empty folder.
 2. Start the API and dashboard as described in [Run](#run).
 3. Submit `<DEST>` as the repository path. It must be a clean Git repository root.
 
-For the scripted smoke run, start the API and then run:
+For the scripted smoke run, start the API and then run this on Windows:
 
 ```powershell
-python scripts/demo_smoke.py
+.\.venv\Scripts\python.exe scripts\demo_smoke.py
 ```
 
-The script creates its demo repository outside the project and writes `report_smoke.json` in the current directory. It prints plan file/status summaries and the number of approvals submitted by the demo harness. The harness automatically approves approval-gated plans only in its generated disposable demo repository; this is not a human approval and must not be presented as one.
+On Linux or macOS, run `python scripts/demo_smoke.py`. The script creates a fresh demo repository outside the project and writes `report_smoke.json` in the current directory. It prints plan file/status summaries, the number of demo approvals submitted, and whether the report was written. The harness approves approval-gated plans only in its generated disposable demo repository; this is not a human approval and must not be presented as one.
 
 # Test
 
-Run the unit tests:
+Run the unit tests on Windows:
 
 ```powershell
-python -m pytest tests/unit -q
+.\.venv\Scripts\python.exe -m pytest tests/unit -q
 ```
 
-Run unit and end-to-end tests:
+Run unit and end-to-end tests on Windows:
 
 ```powershell
-python -m pytest tests -q
+.\.venv\Scripts\python.exe -m pytest tests -q
 ```
+
+On Linux or macOS, activate `.venv` first and use `python -m pytest tests/unit -q` or `python -m pytest tests -q`.
 
 If pytest cannot create its temporary directory, add `--basetemp=work/pytest-tmp`.
 
@@ -95,9 +102,10 @@ The report includes confirmed findings, policy outcomes, approvals, repairs, ver
 - The API has no authentication; run it only on 127.0.0.1.
 - The dashboard is covered by automated tests; a manual browser walkthrough has not been completed.
 - The checked-in Trap Pack tests use the project's generated demo repository; results from the official Agentware Trap Pack are not included.
+- The required three-minute demo video has not yet been recorded.
 - Tested on Windows; Linux not verified.
 
 # Project history
 
-Planning began on 25 November 2026. Project implementation began at the official Agentware kickoff on 27 November 2026 at 18:00 UTC (11:00 PM PKT), and work was completed on 29 November 2026. The official 72-hour build window ended on 30 November 2026 at 18:00 UTC (11:00 PM PKT). JARVIS was built with OpenAI Codex under the team's review; no LLM runs inside JARVIS itself.
+Planning began on 25 November 2026. Before kickoff, the team prepared planning documents only. Project coding began Friday, 27 November 2026, at the official Agentware kickoff at 11:00 PM PKT (18:00 UTC); no project code was written before kickoff. The Git history contains no pre-kickoff commits; its first commit is dated 29 November 2026. The initial MVP was completed on 29 November, with demo-output and documentation polish completed on 30 November before code freeze. The official 72-hour build window ended Monday, 30 November 2026, at 11:00 PM PKT (18:00 UTC). JARVIS was built with OpenAI Codex under the team's review; no LLM runs inside JARVIS itself.
 
